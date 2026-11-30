@@ -4244,5 +4244,18 @@
     "thumb": "specials/story-2026-12-05-3/thumb.jpg",
     "caption": "",
     "skipped": false
+  },
+  {
+    "id": "story-2026-12-05-1",
+    "kind": "story",
+    "eventDate": "2026-12-05",
+    "title": "横浜ヨルノヨフォトウォーク（前日）",
+    "postAt": "2026-12-04T20:00:00+09:00",
+    "images": [
+      "specials/story-2026-12-05-1/story.jpg"
+    ],
+    "thumb": "specials/story-2026-12-05-1/thumb.jpg",
+    "caption": "",
+    "skipped": false
   }
 ]
