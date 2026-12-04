@@ -1620,5 +1620,22 @@
     "postedAt": "2026-12-03T00:11:49.970Z",
     "day": "2026-12-03",
     "slot": "special"
+  },
+  {
+    "id": "story-2026-12-05-1",
+    "kind": "story",
+    "eventDate": "2026-12-05",
+    "title": "横浜ヨルノヨフォトウォーク（前日）",
+    "postAt": "2026-12-04T20:00:00+09:00",
+    "caption": "",
+    "skipped": false,
+    "seat": "extra",
+    "threads": null,
+    "mediaId": "18154282459560268",
+    "permalink": "https://www.instagram.com/stories/hayato_naoe/4044746797041493448",
+    "mediaUrl": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/942077855_17956202484314997_5425823651874824563_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiU1RPUlkuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=-hmxCbGL3MsQ7kNvwE6Psug&_nc_oc=Adq_IsZjAFODgO125uC3S-tzw9pc9dySNSzkllmAlsdouCUH55mLamTQeOu7vUz9wd4&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AIZKd-4EAAAA&_nc_gid=1qIrA70_seR9kMJlBYj3tw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQU5KoAqX1WEXiWxEzaH_Fjol-hpMXCPtFOZzHokQKYexA&oe=6B18A40D",
+    "postedAt": "2026-12-04T13:36:37.927Z",
+    "day": "2026-12-04",
+    "slot": "special"
   }
 ]
