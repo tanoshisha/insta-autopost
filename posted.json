@@ -1654,5 +1654,22 @@
     "postedAt": "2026-12-05T11:42:08.533Z",
     "day": "2026-12-05",
     "slot": "special"
+  },
+  {
+    "id": "story-2026-12-12-3",
+    "kind": "story",
+    "eventDate": "2026-12-12",
+    "title": "吉祥寺フォトウォーク（3日前）",
+    "postAt": "2026-12-09T20:00:00+09:00",
+    "caption": "",
+    "skipped": false,
+    "seat": "extra",
+    "threads": null,
+    "mediaId": "18015766359004994",
+    "permalink": "https://www.instagram.com/stories/hayato_naoe/4048292159828231929",
+    "mediaUrl": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/948791065_17956788672314997_1800748825249076525_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiU1RPUlkuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=XmsFQ602oyEQ7kNvwGj4ySX&_nc_oc=AdrV9zqauH65X_cKo8nkBqMmoHMGbkbCZrujJ7u8lxO7YZdgYXtIb7KaPEsGIkPEuAo&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AIZKd-4EAAAA&_nc_gid=8pjO9uDrdbb5pZNmygONRg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVA8IsM6IhhZ5RXFd6n2mgeQwcYKMgiynDmU7kjjF9xmw&oe=6B1EEBCC",
+    "postedAt": "2026-12-09T11:00:35.869Z",
+    "day": "2026-12-09",
+    "slot": "special"
   }
 ]
