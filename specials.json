@@ -4231,5 +4231,146 @@
       82259,
       96527
     ]
+  },
+  {
+    "id": "reel-2026-12-14",
+    "kind": "reel",
+    "format": "dump",
+    "style": "oto",
+    "title": "リール（イルミと夜のビル）",
+    "postAt": "2026-12-14T19:00:00+09:00",
+    "images": [
+      "specials/reel-2026-12-14/1.jpg",
+      "specials/reel-2026-12-14/2.jpg",
+      "specials/reel-2026-12-14/3.jpg",
+      "specials/reel-2026-12-14/4.jpg",
+      "specials/reel-2026-12-14/5.jpg",
+      "specials/reel-2026-12-14/6.jpg",
+      "specials/reel-2026-12-14/7.jpg",
+      "specials/reel-2026-12-14/8.jpg",
+      "specials/reel-2026-12-14/9.jpg",
+      "specials/reel-2026-12-14/10.jpg"
+    ],
+    "thumb": "specials/reel-2026-12-14/thumb.jpg",
+    "layout": null,
+    "rhythm": "slow",
+    "sourceDate": "2026-11-26",
+    "cands": [
+      "specials/reel-2026-12-14/c1.jpg",
+      "specials/reel-2026-12-14/c2.jpg",
+      "specials/reel-2026-12-14/c3.jpg",
+      "specials/reel-2026-12-14/c4.jpg",
+      "specials/reel-2026-12-14/c5.jpg",
+      "specials/reel-2026-12-14/c6.jpg",
+      "specials/reel-2026-12-14/c7.jpg",
+      "specials/reel-2026-12-14/c8.jpg",
+      "specials/reel-2026-12-14/c9.jpg",
+      "specials/reel-2026-12-14/c10.jpg",
+      "specials/reel-2026-12-14/c11.jpg",
+      "specials/reel-2026-12-14/c12.jpg"
+    ],
+    "candIds": [
+      "3529057",
+      "3529058",
+      "3529062",
+      "3529070",
+      "3529077",
+      "3529082",
+      "3529085",
+      "3529087",
+      "3529090",
+      "3529118",
+      "3529134",
+      "3529142",
+      "3529148",
+      "3529165",
+      "3529178",
+      "3529187",
+      "3529201",
+      "3529206",
+      "3529215",
+      "3529221",
+      "3529223",
+      "3529224"
+    ],
+    "shots": [
+      "150mm／f4／1/160秒／ISO5000",
+      "155mm／f4／1/640秒／ISO10000",
+      "200mm／f4／1/250秒／ISO12800",
+      "200mm／f4／1/200秒／ISO8000",
+      "200mm／f4／1/200秒／ISO8000",
+      "150mm／f4／1/160秒／ISO10000",
+      "200mm／f4／1/250秒／ISO3200",
+      "200mm／f4／1/250秒／ISO320",
+      "200mm／f4／1/250秒／ISO640",
+      "200mm／f4／1/250秒／ISO800"
+    ],
+    "places": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "横浜中華街",
+      null,
+      null
+    ],
+    "sources": [
+      "lr:3529131",
+      "lr:3529089",
+      "lr:3529130",
+      "lr:3529136",
+      "lr:3529139",
+      "lr:3529149",
+      "lr:3529151",
+      "lr:3529163",
+      "lr:3529185",
+      "lr:3529211"
+    ],
+    "hook": "イルミの夜、何枚目が好き？",
+    "reelSub": "HAYATO NAOE",
+    "answer": null,
+    "cap": {
+      "title": "イルミと夜のビル",
+      "fact": "ほぼ200mmで撮影",
+      "place": "横浜中華街",
+      "tags": [
+        "#横浜中華街",
+        "#夜景",
+        "#yokohama",
+        "#東京カメラ部"
+      ]
+    },
+    "caption": "イルミと夜のビル\nほぼ200mmで撮影\n\n📍横浜中華街\n\n#横浜中華街 #夜景 #yokohama #東京カメラ部",
+    "head": "",
+    "portrait": false,
+    "locationName": "横浜中華街",
+    "skipped": false,
+    "manual": true,
+    "songs": [
+      {
+        "t": "i like the way you kiss me",
+        "a": "Artemas",
+        "bpm": 151,
+        "why": "流行っている曲"
+      },
+      {
+        "t": "Hey",
+        "a": "Pixies",
+        "bpm": null,
+        "why": "お気に入り・雰囲気に合う"
+      },
+      {
+        "t": "SUMMER SUSPICION",
+        "a": "杉山清貴&オメガトライブ",
+        "bpm": null,
+        "why": "お気に入り"
+      }
+    ],
+    "bpm": 151,
+    "rebuild": true,
+    "rebuildAt": "2026-12-12T22:12:05.874Z"
   }
 ]
