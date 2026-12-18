@@ -4386,5 +4386,18 @@
       3529185,
       3529211
     ]
+  },
+  {
+    "id": "story-2026-12-26-7",
+    "kind": "story",
+    "eventDate": "2026-12-26",
+    "title": "銀座フォトウォーク（7日前）",
+    "postAt": "2026-12-19T20:00:00+09:00",
+    "images": [
+      "specials/story-2026-12-26-7/story.jpg"
+    ],
+    "thumb": "specials/story-2026-12-26-7/thumb.jpg",
+    "caption": "",
+    "skipped": false
   }
 ]
