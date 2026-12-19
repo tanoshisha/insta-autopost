@@ -9,7 +9,8 @@ const { spawn } = require("child_process");
 const sharp = require("sharp");
 sharp.cache(false);
 
-const [mode, dir] = process.argv.slice(2);
+const [mode, dir, style] = process.argv.slice(2);
+const WORK = style === "work"; // 仕事（クライアント）の写真：インスタ用の作風・基準を使わず、自然でクリーンに仕上げる
 const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, "config.json"), "utf8"));
 
 const CLAUDE = path.join(process.env.USERPROFILE || "", ".local", "bin", "claude.exe");
@@ -40,11 +41,24 @@ const RANGE = {
   GrainAmount: [0, 30], GrainSize: [0, 50], GrainFrequency: [0, 70],
   ShadowTint: [-30, 30], RedHue: [-40, 40], RedSaturation: [-40, 40], GreenHue: [-40, 40], GreenSaturation: [-40, 40], BlueHue: [-40, 40], BlueSaturation: [-40, 40],
 };
+// 仕事の写真で使う範囲（演出をしないよう狭める）。ここに無い項目は RANGE のまま。WORK_DROP の項目は出されても捨てる
+const WORK_RANGE = {
+  Exposure2012: [-1.5, 2], Contrast2012: [-10, 25], Highlights2012: [-100, 10], Shadows2012: [-10, 60], Whites2012: [-50, 30], Blacks2012: [-30, 15],
+  Texture: [-15, 15], Clarity2012: [-10, 12], Dehaze: [-5, 8], Vibrance: [-10, 20], Saturation: [-10, 8],
+  TempDelta: [-1500, 1500], TintDelta: [-25, 25], PostCropVignetteAmount: [-8, 0],
+  Sharpness: [30, 70], SharpenRadius: [0.8, 1.2], SharpenDetail: [15, 35], SharpenEdgeMasking: [30, 85], LuminanceSmoothing: [0, 15], ColorNoiseReduction: [0, 30],
+  ParametricShadows: [-15, 15], ParametricDarks: [-15, 15], ParametricLights: [-15, 15], ParametricHighlights: [-20, 10],
+  PerspectiveUpright: [0, 4], PerspectiveVertical: [-15, 15], PerspectiveHorizontal: [-10, 10], PerspectiveRotate: [-3, 3], CropAngle: [-3, 3],
+};
+const WORK_DROP = /^(SplitToning|ColorGrade|Grain|ShadowTint$|RedHue$|RedSaturation$|GreenHue$|GreenSaturation$|BlueHue$|BlueSaturation$|PostCropVignette(Midpoint|Feather|HighlightContrast)$)/;
 const DECIMAL = new Set(["Exposure2012", "SharpenRadius", "PerspectiveRotate", "CropAngle"]);
 for (const c of ["Red", "Orange", "Yellow", "Green", "Aqua", "Blue", "Purple", "Magenta"]) {
   RANGE[`HueAdjustment${c}`] = [-40, 40];
   RANGE[`SaturationAdjustment${c}`] = [-60, 40];
   RANGE[`LuminanceAdjustment${c}`] = [-50, 50];
+  WORK_RANGE[`HueAdjustment${c}`] = [-10, 10];
+  WORK_RANGE[`SaturationAdjustment${c}`] = [-20, 10];
+  WORK_RANGE[`LuminanceAdjustment${c}`] = [-15, 15];
 }
 
 // レタッチの基準（分析結果）と、写真の数値（白飛び・黒つぶれ・彩度・シャープさ・顔の明るさなど。lib/photo-metrics.js）
@@ -179,6 +193,27 @@ const SNAP = `【スナップ・風景・夜景の基準】写真集や広告の
 - 曇天や逆光の眠い素材は、中間調のコントラストとかすみの除去で抜けよく。ただし自然さを保つ。
 - 目指す仕上がり: スマホの小さな画面でも一目で伝わる、見応えのある作品。`;
 
+// ---- 仕事（クライアント）の写真 ----
+const WORK_GOAL = `【この写真の用途】士業（行政書士事務所など）の仕事で撮った写真。事務所のWebサイト・パンフレット・プロフィールに使われる。
+見た人が「清潔・誠実・話しやすそう・信頼できる」と感じる仕上がりにする。企業や士業の広告・コーポレートサイトを任されるトップレタッチャーとして判断する。作品づくり（SNS映え・ドラマ・色の演出）はしない。
+
+【仕上げの基準】
+- 明るくクリーンで自然。白い壁・書類・シャツが「白く」見えること（黄・緑・青に転ばせない）。室内の蛍光灯やLEDの緑かぶり・黄かぶりはホワイトバランスで取る。
+- 【白飛びは厳禁】窓・白い書類・白いシャツ・照明の階調を残す。数値の「白飛び」は0.3%未満が目安（窓の外や照明の芯だけ例外）。超えていたらハイライト・白レベルを下げる。
+- コントラストは控えめ〜普通。黒はつぶさず、眠くもしない。HDRっぽさ・ハロ・強い明瞭度/テクスチャはNG。
+- 色の演出は一切しない：カラーグレーディング・粒子・キャリブレーション・強い周辺減光は使わない（出しても捨てられる）。彩度は自然な範囲。
+- 人物の肌：健康的で自然な血色。黄ぐすみ・赤すぎ・緑かぶりを取る（HSLのオレンジ・レッドで微調整。オレンジ彩度 -3〜-10、輝度 +3〜+12 が目安）。作り物の肌にしない。ほくろ・シワなど本人の特徴はそのまま。
+- 顔が暗く沈む時は、全体を上げて背景や窓を飛ばすのではなく personLift（人物だけを明るくするAIマスク）を使う：0=不要 / 1=少し暗い(+0.3EV) / 2=はっきり暗い(+0.6EV) / 3=かなり沈んでいる(+0.9EV)。
+  顔より手・腕・首が明るくて目が行く時は hand=true、背景（窓・白い壁・照明）が人物より明るくて目が行く時は bg=true。どちらも必要な時だけ。
+- スーツ・髪など暗い部分は黒くつぶさず、生地の質感が分かる程度に。
+- シャープは控えめに輪郭だけ（Sharpness 40〜60・SharpenEdgeMasking 60〜80。人物がいない室内・建物は 55〜70・マスク 30〜40）。肌にシャープをかけない。
+- この写真はすでにAIノイズ除去済み。LuminanceSmoothing は 0〜10 にとどめる。
+- レンズ補正（LensProfileEnable=1・AutoLateralCA=1）は必ず有効に。
+- 水平・垂直：壁・柱・本棚・ドア枠・机の線の傾きは直す（CropAngle は0.1°単位、縦線のすぼまりは PerspectiveUpright=4（垂直）など）。
+  ただし補正で人物の頭・手・肩や大事な物が欠けるなら、弱めるか使わない。ポートレートで背景がボケていて線が無い時は触らない。切り抜きはしない。
+- 【統一感】同じ場所・同じ光で続けて撮った写真は、並べた時に明るさ・色（特に肌と白）が揃って見えること。撮影時刻・設定が近い写真は同じ方向の値にする。
+- 撮影データ（レンズ・絞り・ISO・シャッター速度）を見て決める。開放付近は周辺減光と色にじみに注意。`;
+
 // 撮影データ（カメラ・レンズ・焦点距離・絞り・シャッター速度・ISO）。レンズや設定で露出・色・ノイズ・周辺減光が全部変わるので、AIに必ず見せる
 let exifDb = null;
 function shotInfo(file) {
@@ -209,14 +244,45 @@ function lines(files, info) {
       const m = info[f].stats || {};
       const id = String(f).replace(/\.jpg$/i, "");
       const g = genreOf(m, genres[id] || (info[f].portrait ? "portrait" : null));
-      const ng = mode === "review" ? check(m, g) : [];
-      return `- ${f}  数値: ${statsText(m)}${sh ? `\n  撮影: ${sh}` : ""}${LOCKED.has(id) ? "\n  ※載せた写真：トリミング・角度・ジオメトリは変えない（CropAngle/Perspective系は出さない）" : ""}${info[f].cur ? `\n  今の設定: ${info[f].cur}` : ""}${mode === "review" ? `\n  ジャンル: ${g}${ng.length ? `\n  基準から外れている所（必ず直す）:\n    ${ng.join("\n    ")}` : "\n  基準の数値はすべて範囲内"}` : ""}`;
+      const ng = mode === "review" && !WORK ? check(m, g) : [];
+      return `- ${f}  数値: ${statsText(m)}${sh ? `\n  撮影: ${sh}` : ""}${LOCKED.has(id) ? "\n  ※載せた写真：トリミング・角度・ジオメトリは変えない（CropAngle/Perspective系は出さない）" : ""}${info[f].cur ? `\n  今の設定: ${info[f].cur}` : ""}${mode === "review" && !WORK ? `\n  ジャンル: ${g}${ng.length ? `\n  基準から外れている所（必ず直す）:\n    ${ng.join("\n    ")}` : "\n  基準の数値はすべて範囲内"}` : ""}`;
     })
     .join("\n");
 }
 
 // kind: "plan"（全部をまず判定）| "portrait"（ポートレートを専門に決め直す）| "review"（仕上がりチェック）
 function prompt(kind, files, info, portrait) {
+  if (kind === "work")
+    return `${WORK_GOAL}
+
+カレントフォルダの次の写真を Read ツールで1枚ずつ、プロの目でじっくり見てください（まだレタッチ前の見た目。露光量は撮影時のまま）:
+${lines(files, info)}
+
+各写真について:
+1. portrait（人物が主役、または人物がはっきり写っているなら true。人物のいない室内・外観・物撮りは false）
+2. その写真に最適な現像設定（Exposure2012 は「最終的な露光量」。今は0付近）
+3. portrait が true の時だけ personLift（0〜3）・hand・bg
+
+${KEYS}
+※ SplitToning／ColorGrade／Grain／キャリブレーション（ShadowTint・RedHue など）は使わない。
+
+出力は次のJSONだけ（説明やコードブロック不要）:
+{"photos":[{"file":"123.jpg","portrait":true,"personLift":1,"hand":false,"bg":false,"note":"白・肌・明るさをどう整えたか一言","settings":{"Exposure2012":0.4,"LensProfileEnable":1,"AutoLateralCA":1}}]}`;
+  if (kind === "workreview")
+    return `${WORK_GOAL}
+
+カレントフォルダの次の写真は、あなたが前回決めた設定でレタッチした結果です。Read ツールで1枚ずつ厳しくチェックしてください:
+${lines(files, info)}
+
+士業のWebサイトに載せる写真として、白が白いか・肌の色と明るさ（顔が沈んでいないか、赤すぎ・黄ぐすみが無いか）・白飛び・黒つぶれ・やりすぎ（コントラスト・彩度・シャープ・不自然な明るさ）・傾き・
+並べた時に他の写真と明るさと色が揃っているか、を確認し、直すべき所だけ修正値を出してください。問題がなければ settings は空でよい。
+人物を明るくするマスク（personLift）は最初に当ててあり、ここでは変えられない。顔の明るさは全体の露光量・シャドウなどで調整する。
+
+${KEYS}
+※ SplitToning／ColorGrade／Grain／キャリブレーションは使わない。
+
+出力は次のJSONだけ（説明やコードブロック不要）:
+{"photos":[{"file":"123.jpg","note":"何を直したか一言","settings":{"Highlights2012":-60}}]}`;
   if (kind === "plan")
     return `${GOAL}
 
@@ -334,7 +400,8 @@ function clean(settings, locked) {
   const out = [];
   for (const [k, v] of Object.entries(settings || {})) {
     if (locked && GEOM_KEYS.test(k)) continue; // 載せた写真：トリミング・角度・ジオメトリは変えない
-    const r = RANGE[k];
+    if (WORK && WORK_DROP.test(k)) continue; // 仕事の写真：色の演出は当てない
+    const r = (WORK && WORK_RANGE[k]) || RANGE[k];
     const x = Number(v);
     if (!r || !isFinite(x)) continue;
     const c = Math.min(r[1], Math.max(r[0], x));
@@ -377,7 +444,11 @@ async function runAll(kind, files, info, model, portrait, size) {
     };
   }
   const result = new Map(); // file → { portrait, note, settings }
-  if (mode === "plan") {
+  if (WORK) {
+    // 仕事の写真：振り分けと設定を1回で決める（いちばん賢いモデル・3枚ずつ）。仕上げチェックも仕事の基準で
+    for (const r of await runAll(mode === "plan" ? "work" : "workreview", files, info, MODEL_PRO, false, 3))
+      result.set(r.file, mode === "plan" ? r : { ...r, portrait: info[r.file]?.portrait });
+  } else if (mode === "plan") {
     // ① まず全部を見て、ポートレートかどうかとスナップの設定を決める
     for (const r of await runAll("plan", files, info, MODEL_SNAP, false, BATCH)) result.set(r.file, r);
     try {

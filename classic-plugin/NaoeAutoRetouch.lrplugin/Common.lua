@@ -166,8 +166,8 @@ local function renderPreview(photos, dir, kinds, keep)
 end
 
 -- AIに判断させる（mode = "plan" | "review"）。戻り値 { [ID] = { portrait=bool, kv={Key=数値} } }
-local function askAI(mode, dir)
-  local cmd = '""' .. M.NODE .. '" "' .. M.ROOT .. '\\classic-ai-retouch.js" ' .. mode .. ' "' .. dir .. '""'
+local function askAI(mode, dir, style)
+  local cmd = '""' .. M.NODE .. '" "' .. M.ROOT .. '\\classic-ai-retouch.js" ' .. mode .. ' "' .. dir .. '"' .. (style and (" " .. style) or "") .. '"'
   local code = LrTasks.execute(cmd)
   local f = io.open(dir .. "\\result.tsv", "r")
   if not f then return nil, "AIの結果がありません（終了コード " .. tostring(code) .. "）。.work\\classic\\retouch.log を確認" end
@@ -253,7 +253,12 @@ function M.moveProcessed()
 end
 
 -- 本体。targets を省くと「インスタ投稿」の未レタッチ写真。progress は LrProgressScope（無くてもよい）
-function M.run(targets, progress, locks)
+-- opts.style = "work"：仕事（クライアント）の写真。インスタ用のプリセット（色づけ入り）は当てず、
+--   人物のAIマスクだけのプリセット「NAOE 仕事 人物 …」（make-work-presets.js）を使い、AIも仕事の基準で判断する
+M.PRESET_WORK = "NAOE 仕事 人物"
+function M.run(targets, progress, locks, opts)
+  local style = opts and opts.style or nil
+  local work = style == "work"
   local catalog = LrApplication.activeCatalog()
   if not targets then
     local col = M.findCollection(catalog)
@@ -271,11 +276,16 @@ function M.run(targets, progress, locks)
   step("① AIが " .. #targets .. "枚を見てレタッチを決めています…")
   local dir = M.WORK .. "\\in"
   render(targets, dir, nil)
-  local res, err = askAI("plan", dir)
+  local res, err = askAI("plan", dir, style)
   if not res then log("⚠ " .. err) return 0, err end
 
   -- ② 当てる
   local pp, ps = findPreset(M.PRESET_PORTRAIT), findPreset(M.PRESET_SNAP)
+  local baseName = M.PRESET_PORTRAIT
+  if work then
+    pp, ps, baseName = findPreset(M.PRESET_WORK), nil, M.PRESET_WORK
+    if not pp then return 0, "仕事用のプリセット「" .. M.PRESET_WORK .. "」が見つかりません（Lightroom を再起動してください）" end
+  end
   local done, np, kinds = {}, 0, {}
   catalog:withWriteAccessDo("NAOE AIレタッチ", function()
     for _, p in ipairs(targets) do
@@ -284,11 +294,11 @@ function M.run(targets, progress, locks)
         local preset = r.portrait and pp or ps
         -- 人物が暗い・手が顔より明るい・背景が人物より明るい時は、AIマスク入りのプリセット（例「NAOE ポートレート 人物+2 手-1 背景-1」）
         if r.portrait then
-          local name = M.PRESET_PORTRAIT
+          local name = baseName
           if r.lift and r.lift > 0 then name = name .. " 人物+" .. r.lift end
           if r.hand then name = name .. " 手-1" end
           if r.bg then name = name .. " 背景-1" end
-          if name ~= M.PRESET_PORTRAIT then preset = findPreset(name) or pp end
+          if name ~= baseName then preset = findPreset(name) or pp end
         end
         if preset then p:applyDevelopPreset(preset, _PLUGIN) end
         applyKV(p, r.kv)
@@ -300,9 +310,10 @@ function M.run(targets, progress, locks)
   end, { timeout = 300 })
 
   -- ③ 仕上げチェック
-  for i = 1, M.REVIEWS do
+  local reviews = work and 2 or M.REVIEWS -- 仕事の写真は控えめな補正なので2回まで
+  for i = 1, reviews do
     if #done == 0 then break end
-    step("③ 仕上がりをチェック中（" .. i .. "/" .. M.REVIEWS .. "）…")
+    step("③ 仕上がりをチェック中（" .. i .. "/" .. reviews .. "）…")
     local rdir = M.WORK .. "\\review"
     -- スナップは書き出し（正確）、ポートレートは肌のAIマスク入りなのでプレビューから
     local ps, ss = {}, {}
@@ -311,7 +322,7 @@ function M.run(targets, progress, locks)
     end
     render(ss, rdir, kinds)
     renderPreview(ps, rdir, kinds, true)
-    local fix = askAI("review", rdir)
+    local fix = askAI("review", rdir, style)
     if not fix then break end
     local changed = 0
     catalog:withWriteAccessDo("NAOE AIレタッチ（仕上げ）", function()
@@ -329,7 +340,7 @@ function M.run(targets, progress, locks)
   -- 載せた写真はトリミング・ジオメトリを記録どおりに戻す
   if locks then M.applyLocks(catalog, done, locks) end
 
-  local msg = #done .. "枚をAIレタッチしました（ポートレート " .. np .. "枚 / スナップ " .. (#done - np) .. "枚）"
+  local msg = #done .. "枚をAIレタッチしました（" .. (work and "仕事用：人物 " or "ポートレート ") .. np .. "枚 / " .. (work and "人物なし " or "スナップ ") .. (#done - np) .. "枚）"
   log(msg)
   return #done, msg
 end
@@ -595,6 +606,9 @@ end
 
 M.AUTO_FLAG = M.WORK .. "\\auto.on"
 function M.autoOn() return LrFileUtils.exists(M.AUTO_FLAG) end
+-- スクールフォトの自動レタッチを止める目印（このファイルがある間は止まる。消せば再開）
+M.SCHOOL_OFF_FLAG = M.WORK .. "\\school-auto.off"
+function M.schoolAutoOn() return not LrFileUtils.exists(M.SCHOOL_OFF_FLAG) end
 
 -- ---- 過去の写真のレタッチし直し（一覧 classic-retouch-list.tsv の順に。PC の make-retouch-list.js が作る） ----
 --   列：uuid \t 優先 \t CropLeft \t CropTop \t CropRight \t CropBottom \t CropAngle \t ジオメトリ(k=v;k=v)

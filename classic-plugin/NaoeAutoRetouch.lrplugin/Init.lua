@@ -31,8 +31,12 @@ LrTasks.startAsyncTask(function()
     local okT, errT = LrTasks.pcall(Tpw.sync, false)
     if not okT then Common.log("TPWブログ: " .. tostring(errT)) end
     -- スクールフォトは自動レタッチのオン・オフに関係なく、取り込んだら毎回（外部のAIは使わない）
-    local okS, nS = LrTasks.pcall(Common.runSchool, nil)
-    if not okS then Common.log("スクールフォト: " .. tostring(nS)) end
+    -- （.work/classic/school-auto.off がある間は止める。2026-11-12 本人の希望で停止中）
+    local okS, nS = true, 0
+    if Common.schoolAutoOn() then
+      okS, nS = LrTasks.pcall(Common.runSchool, nil)
+      if not okS then Common.log("スクールフォト: " .. tostring(nS)) end
+    end
     local ok, n = true, 0
     if Common.autoOn() then
       ok, n = LrTasks.pcall(Common.run, nil, nil)

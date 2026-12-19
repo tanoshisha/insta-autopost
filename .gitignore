@@ -24,3 +24,9 @@ classic-retouch-list.tsv
 classic-resync.txt
 classic-scores.tsv
 classic-stars-set.txt
+
+# 仕事（クライアント）の写真の一覧・撮影日は公開しない
+classic-work.tsv
+client-work.json
+*.done
+ae/depth/_marker.txt

@@ -368,7 +368,9 @@ async function main() {
       console.log("⚠ リール予約でエラー: " + e.message);
     }
   }
-  const items = await collect(state);
+  // 普段の写真の自動投稿は止めている（config.json の feedAuto: false）。新しい候補の選定（AI）もしない。フライヤー・ストーリーの予約は上で済んでいる
+  if (cfg.feedAuto === false) console.log("普段の写真の自動投稿は停止中なので、新しい写真の選定はしません");
+  const items = cfg.feedAuto === false ? [] : await collect(state);
   if (!items.length) {
     console.log("新しい候補はありません。");
     if (!DRY)

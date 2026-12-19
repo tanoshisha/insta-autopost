@@ -17,7 +17,7 @@
   "retouchModel": "claude-fable-5-1",
   "retouchModelSnap": "claude-fable-5-1",
   "stories": {
-    "newPost": true,
+    "newPost": false,
     "memory": false
   },
   "threadsUserId": "28992079977112031",
@@ -28,5 +28,6 @@
   "reelVideo": false,
   "minPerfect": 95,
   "selectModel": "claude-fable-5-1",
-  "captionTitle": true
+  "captionTitle": true,
+  "feedAuto": false
 }

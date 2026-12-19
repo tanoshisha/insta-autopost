@@ -557,6 +557,9 @@ async function main() {
     } catch {}
   }
 
+  // 普段の写真の自動投稿は止めている（本人の指示・2026-12-19）。フライヤー・ストーリーなどの告知（上の postSpecial）は続ける。再開するには config.json の feedAuto を消す
+  if (cfg.feedAuto === false && !process.env.FORCE) return console.log("普段の写真の自動投稿は停止中です（config.json の feedAuto）");
+
   const times = timesFor(today, read("schedule.json", null));
   const slot = process.env.FORCE
     ? "manual-" + new Date().toISOString().slice(11, 16)

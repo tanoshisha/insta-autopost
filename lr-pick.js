@@ -30,9 +30,19 @@ function biggestJpeg(buf) {
   return best;
 }
 
+// 仕事（クライアント）の撮影日はインスタの候補にしない：client-work.json の dates（YYYY-MM-DD）に書いた日の写真は丸ごと外す
+function clientDates() {
+  try {
+    return (JSON.parse(fs.readFileSync(path.join(__dirname, "client-work.json"), "utf8")).dates || []).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d));
+  } catch {
+    return [];
+  }
+}
+
 (async () => {
   fs.mkdirSync(path.join(OUT, "thumbs"), { recursive: true });
   const db = new DatabaseSync(CAT, { readOnly: true });
+  const skipDates = clientDates();
   const rows = db
     .prepare(
       `select i.id_local id, i.captureTime t, i.rating r, i.orientation o, f.baseName name, fo.pathFromRoot dir
@@ -40,6 +50,7 @@ function biggestJpeg(buf) {
        join AgLibraryFile f on f.id_local = i.rootFile join AgLibraryFolder fo on fo.id_local = f.folder
        where (${process.argv.includes('--all') ? '1 = 1' : "(i.rating = 5 or i.pick = 1 or d.text like '%Highlights2012 = -%')"}) and fo.pathFromRoot not like '%スクールフォト%' and coalesce(i.pick, 0) >= 0 and lower(f.extension) in ('cr3', 'cr2', 'arw', 'dng', 'jpg', 'jpeg')
        and not exists (select 1 from AgLibraryFace fa where fa.image = i.id_local)
+       ${skipDates.length ? `and substr(i.captureTime, 1, 10) not in (${skipDates.map((d) => `'${d}'`).join(",")})` : ""}
        order by i.captureTime`
     )
     .all();
