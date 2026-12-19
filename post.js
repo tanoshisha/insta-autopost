@@ -198,7 +198,7 @@ async function withVideo(item) {
 }
 
 // ---- ストーリーに「残りN名」を重ねる（投稿の直前に、サイトの予約システムから最新の人数を取る） ----
-// サイトと同じルール：定員まで空きがある間は「募集中」、残り9名以下は「残りN名」、定員に達したら「追加1枠」
+// サイトと同じルール：定員まで空きがある間は「募集中」、残り9名以下は「残りN名」、定員に達したら「残りわずか」（画像は assets/seat/extra.png）
 const SITE = "https://tokyo-photowalk.com";
 async function seatKey(date) {
   const ev = (await fetch(`${SITE}/events.json?t=${Date.now()}`).then((r) => r.json())).find((e) => e.date === date);
