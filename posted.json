@@ -1716,5 +1716,22 @@
     "postedAt": "2026-12-12T12:30:06.744Z",
     "day": "2026-12-12",
     "slot": "special"
+  },
+  {
+    "id": "story-2026-12-26-7",
+    "kind": "story",
+    "eventDate": "2026-12-26",
+    "title": "銀座フォトウォーク（7日前）",
+    "postAt": "2026-12-19T20:00:00+09:00",
+    "caption": "",
+    "skipped": false,
+    "seat": "extra",
+    "threads": null,
+    "mediaId": "17916006615575716",
+    "permalink": "https://www.instagram.com/stories/hayato_naoe/4055539705839354350",
+    "mediaUrl": "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/958294683_17958111165314997_8631556278954205379_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiU1RPUlkuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=xhurNOegN8YQ7kNvwGDPTTh&_nc_oc=AdowxOvojs2ZOhU5MCECWolbOPbsa6UiN1R2olZCJoZSRted3iso7ESF7-ZbTonJbf0&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&edm=AIZKd-4EAAAA&_nc_gid=SJ-JdM3ZlOr0jc-KuwNVxw&_nc_ct=FQQlABUKLDwVChUCAAAA&oh=00_AQWQPnP0wWq36uKRecH9WJeAX6VZI9W0WBo-VvgNkZsaKw&oe=6B2C1C0B",
+    "postedAt": "2026-12-19T11:00:09.357Z",
+    "day": "2026-12-19",
+    "slot": "special"
   }
 ]
