@@ -1778,5 +1778,20 @@
     "postedAt": "2026-12-23T11:00:03.791Z",
     "day": "2026-12-23",
     "slot": "special"
+  },
+  {
+    "id": "story-site-2026-12-24",
+    "kind": "story",
+    "title": "サイト案内（今後の予定・予約）",
+    "postAt": "2026-12-24T11:47:00+09:00",
+    "caption": "",
+    "skipped": false,
+    "threads": null,
+    "mediaId": "18106526600062789",
+    "permalink": "https://www.instagram.com/stories/hayato_naoe/4058915751804695040",
+    "mediaUrl": "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/966512452_17958704400314997_2466577814146149578_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiU1RPUlkuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=4I5RAFGyXlUQ7kNvwHQe-sy&_nc_oc=AdqnEjviK00cfDVqnGUUo5jjSI0FWttG-pc2qZkj5cKOFf2D-Cf6YyyZNmJFygIApbE&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&edm=AIZKd-4EAAAA&_nc_gid=zgOc-SkEzGnvNRZ-pN_sBg&_nc_ct=FQQlABUKLDwVChUCAAAA&oh=00_AQXWw6O6GO7tS9s0qRoUG-Vmigedu4bdQ7svYH3wM2YFhw&oe=6B32751C",
+    "postedAt": "2026-12-24T02:48:03.920Z",
+    "day": "2026-12-24",
+    "slot": "special"
   }
 ]
