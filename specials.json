@@ -4590,5 +4590,17 @@
       "いつもの写真"
     ],
     "skipped": false
+  },
+  {
+    "id": "story-site-2026-12-24",
+    "kind": "story",
+    "title": "サイト案内（今後の予定・予約）",
+    "postAt": "2026-12-24T11:47:00+09:00",
+    "images": [
+      "specials/story-site-2026-12-24/story.jpg"
+    ],
+    "thumb": "specials/story-site-2026-12-24/thumb.jpg",
+    "caption": "",
+    "skipped": false
   }
 ]
