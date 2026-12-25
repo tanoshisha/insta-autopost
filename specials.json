@@ -4809,7 +4809,8 @@
       "いつもの写真",
       "いつもの写真"
     ],
-    "skipped": false
+    "skipped": true,
+    "skipReason": "工事中"
   },
   {
     "id": "flyer-2027-01-30",
@@ -4887,6 +4888,7 @@
       "いつもの写真",
       "いつもの写真"
     ],
-    "skipped": false
+    "skipped": true,
+    "skipReason": "工事中"
   }
 ]
