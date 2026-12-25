@@ -4434,6 +4434,149 @@
     "skipped": false
   },
   {
+    "id": "reel-2026-12-27",
+    "kind": "reel",
+    "format": "dump",
+    "style": "oto",
+    "title": "リール（日本丸 ライトアップ）",
+    "postAt": "2026-12-27T19:00:00+09:00",
+    "images": [
+      "specials/reel-2026-12-27/1.jpg",
+      "specials/reel-2026-12-27/2.jpg",
+      "specials/reel-2026-12-27/3.jpg",
+      "specials/reel-2026-12-27/4.jpg",
+      "specials/reel-2026-12-27/5.jpg",
+      "specials/reel-2026-12-27/6.jpg",
+      "specials/reel-2026-12-27/7.jpg",
+      "specials/reel-2026-12-27/8.jpg"
+    ],
+    "thumb": "specials/reel-2026-12-27/thumb.jpg",
+    "layout": null,
+    "rhythm": "slow",
+    "sourceDate": "2026-12-05",
+    "cands": [
+      "specials/reel-2026-12-27/c1.jpg",
+      "specials/reel-2026-12-27/c2.jpg",
+      "specials/reel-2026-12-27/c3.jpg",
+      "specials/reel-2026-12-27/c4.jpg",
+      "specials/reel-2026-12-27/c5.jpg",
+      "specials/reel-2026-12-27/c6.jpg",
+      "specials/reel-2026-12-27/c7.jpg",
+      "specials/reel-2026-12-27/c8.jpg",
+      "specials/reel-2026-12-27/c9.jpg",
+      "specials/reel-2026-12-27/c10.jpg",
+      "specials/reel-2026-12-27/c11.jpg",
+      "specials/reel-2026-12-27/c12.jpg"
+    ],
+    "candIds": [
+      "3636757",
+      "3637042",
+      "3636747",
+      "3636880",
+      "3637084",
+      "3636782",
+      "3636788",
+      "3637037",
+      "3637263",
+      "3636889",
+      "3637500",
+      "3636906",
+      "3637011",
+      "3637311",
+      "3637408",
+      "3637361",
+      "3637495",
+      "3637471",
+      "3637362",
+      "3637128",
+      "3637384",
+      "3636831",
+      "3636783",
+      "3636772",
+      "3636748",
+      "3637439",
+      "3637004",
+      "3637287",
+      "3637340",
+      "3637041",
+      "3637432",
+      "3636744"
+    ],
+    "shots": [
+      "16mm／f2.8／1/2秒／ISO250",
+      "16mm／f2.8／1/80秒／ISO1250",
+      "31mm／f2.8／1/60秒／ISO640",
+      "30mm／f2.8／1/60秒／ISO800",
+      "24mm／f2.8／1/60秒／ISO8000",
+      "81mm／f4／1/80秒／ISO4000",
+      "30mm／f2.8／1/30秒／ISO5000",
+      "32mm／f2.8／1/2秒／ISO200"
+    ],
+    "places": [
+      "横浜みなとみらい",
+      "横浜みなとみらい",
+      "横浜みなとみらい",
+      "横浜みなとみらい",
+      "横浜みなとみらい",
+      "横浜みなとみらい",
+      "横浜みなとみらい",
+      "横浜みなとみらい"
+    ],
+    "sources": [
+      "lr:3637456",
+      "lr:3637126",
+      "lr:3637412",
+      "lr:3636769",
+      "lr:3636768",
+      "lr:3637243",
+      "lr:3636825",
+      "lr:3637331"
+    ],
+    "hook": "日本丸、何色が好き？",
+    "reelSub": "HAYATO NAOE",
+    "answer": null,
+    "cap": {
+      "title": "みなとみらい 夜ver.",
+      "fact": "",
+      "place": "横浜みなとみらい",
+      "tags": [
+        "#横浜みなとみらい",
+        "#みなとみらい",
+        "#yokohama",
+        "#東京カメラ部"
+      ]
+    },
+    "caption": "みなとみらい 夜ver.\n\n📍横浜みなとみらい\n\n#横浜みなとみらい #みなとみらい #yokohama #東京カメラ部",
+    "head": "",
+    "portrait": false,
+    "locationName": "横浜みなとみらい",
+    "skipped": false,
+    "manual": true,
+    "songs": [
+      {
+        "t": "Just the Two of Us",
+        "a": "Grover Washington, Jr.",
+        "bpm": 96,
+        "why": "流行っている曲"
+      },
+      {
+        "t": "Feather",
+        "a": "Nujabes",
+        "bpm": null,
+        "why": "お気に入り・雰囲気に合う"
+      },
+      {
+        "t": "Buddy Holly",
+        "a": "Weezer",
+        "bpm": 121,
+        "why": "お気に入り"
+      }
+    ],
+    "bpm": 96,
+    "rebuild": true,
+    "rebuildAt": "2026-12-25T22:26:31.348Z"
+  },
+  {
     "id": "flyer-2027-01-23",
     "kind": "flyer",
     "eventDate": "2027-01-23",
@@ -4478,6 +4621,137 @@
     "thumb": "specials/story-2027-01-10-14/thumb.jpg",
     "caption": "",
     "skipped": false
+  },
+  {
+    "id": "reel-2026-12-28",
+    "kind": "reel",
+    "format": "dump",
+    "style": "oto",
+    "title": "リール（井の頭自然文化園）",
+    "postAt": "2026-12-28T19:00:00+09:00",
+    "images": [
+      "specials/reel-2026-12-28/1.jpg",
+      "specials/reel-2026-12-28/2.jpg",
+      "specials/reel-2026-12-28/3.jpg",
+      "specials/reel-2026-12-28/4.jpg",
+      "specials/reel-2026-12-28/5.jpg",
+      "specials/reel-2026-12-28/6.jpg",
+      "specials/reel-2026-12-28/7.jpg",
+      "specials/reel-2026-12-28/8.jpg",
+      "specials/reel-2026-12-28/9.jpg"
+    ],
+    "thumb": "specials/reel-2026-12-28/thumb.jpg",
+    "layout": "frame",
+    "rhythm": "slow",
+    "sourceDate": "2026-12-12",
+    "cands": [
+      "specials/reel-2026-12-28/c1.jpg",
+      "specials/reel-2026-12-28/c2.jpg",
+      "specials/reel-2026-12-28/c3.jpg",
+      "specials/reel-2026-12-28/c4.jpg",
+      "specials/reel-2026-12-28/c5.jpg",
+      "specials/reel-2026-12-28/c6.jpg",
+      "specials/reel-2026-12-28/c7.jpg",
+      "specials/reel-2026-12-28/c8.jpg",
+      "specials/reel-2026-12-28/c9.jpg",
+      "specials/reel-2026-12-28/c10.jpg",
+      "specials/reel-2026-12-28/c11.jpg",
+      "specials/reel-2026-12-28/c12.jpg"
+    ],
+    "candIds": [
+      "3637296",
+      "3637281",
+      "3637274",
+      "3637272",
+      "3637373",
+      "3637247",
+      "3637461",
+      "3637103",
+      "3637082",
+      "3637234",
+      "3637179",
+      "3637376",
+      "3637167",
+      "3637166",
+      "3637177",
+      "3637164",
+      "3637076"
+    ],
+    "shots": [
+      "280mm／f5.6／1/250秒／ISO12800",
+      "280mm／f5.6／1/320秒／ISO3200",
+      "280mm／f5.6／1/200秒／ISO12800",
+      "202mm／f5.6／1/250秒／ISO4000",
+      "215mm／f5.6／1/250秒／ISO3200",
+      "200mm／f5.6／1/250秒／ISO8000",
+      "280mm／f5.6／1/400秒／ISO2000",
+      "200mm／f4／1/250秒／ISO8000",
+      "85mm／f1.8／1/500秒／ISO400"
+    ],
+    "places": [
+      "井の頭自然文化園",
+      "井の頭自然文化園",
+      "井の頭自然文化園",
+      "井の頭自然文化園",
+      "井の頭自然文化園",
+      null,
+      "吉祥寺",
+      "吉祥寺ハモニカ横丁",
+      "吉祥寺"
+    ],
+    "sources": [
+      "lr:3637248",
+      "lr:3637002",
+      "lr:3637235",
+      "lr:3636991",
+      "lr:3636932",
+      "lr:3637279",
+      "lr:3637209",
+      "lr:3637165",
+      "lr:3636936"
+    ],
+    "hook": "井の頭自然文化園、どの子が好き？",
+    "reelSub": "HAYATO NAOE",
+    "answer": null,
+    "cap": {
+      "title": "井の頭自然文化園さんぽ",
+      "fact": "ほぼ望遠で撮影",
+      "place": "井の頭自然文化園",
+      "tags": [
+        "#井の頭自然文化園",
+        "#tokyosnap",
+        "#東京カメラ部"
+      ]
+    },
+    "caption": "井の頭自然文化園さんぽ\nほぼ望遠で撮影\n\n📍井の頭自然文化園\n\n#井の頭自然文化園 #tokyosnap #東京カメラ部",
+    "head": "",
+    "portrait": false,
+    "locationName": "井の頭自然文化園",
+    "skipped": false,
+    "manual": true,
+    "songs": [
+      {
+        "t": "i like the way you kiss me",
+        "a": "Artemas",
+        "bpm": 151,
+        "why": "流行っている曲"
+      },
+      {
+        "t": "Where Is My Mind?",
+        "a": "Pixies",
+        "bpm": 80,
+        "why": "お気に入り・雰囲気に合う"
+      },
+      {
+        "t": "いかれたBaby",
+        "a": "Fishmans",
+        "bpm": null,
+        "why": "お気に入り"
+      }
+    ],
+    "bpm": 151,
+    "rebuild": true,
+    "rebuildAt": "2026-12-25T22:26:36.670Z"
   },
   {
     "id": "flyer-2027-01-24",
