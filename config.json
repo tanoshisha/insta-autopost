@@ -29,5 +29,6 @@
   "minPerfect": 95,
   "selectModel": "claude-fable-5-1",
   "captionTitle": true,
-  "feedAuto": false
+  "feedAuto": false,
+  "threadsDaily": { "time": "19:30" }
 }

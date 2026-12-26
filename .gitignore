@@ -30,3 +30,4 @@ classic-work.tsv
 client-work.json
 *.done
 ae/depth/_marker.txt
+.threads-daily-local

@@ -511,6 +511,33 @@ async function threadsToken() {
   return (thToken = tok);
 }
 
+// ---- スレッズにだけ、毎日1枚（2026-12-26〜）----
+//   インスタの普段の写真の自動投稿は止めたまま（feedAuto: false）、予約に残っている写真を先頭から1日1枚スレッズに出す。
+//   ねらい＝スレッズで写真を見た人をインスタのフォローにつなげる。config.json の threadsDaily: { "time": "19:30" } でオン（消すとオフ）。
+//   出した写真は threads-daily.json に記録する（予約 queue.json からは外さない＝インスタの投稿を再開したらそちらにも出せる）。
+//   予約を使い切ったら何もしない（新しい写真の選定は止めているので増えない）。
+const TD_LOCAL = path.join(ROOT, ".threads-daily-local"); // 記録のコミットに失敗した時の二重投稿よけ（その日の印。git には入れない）
+async function threadsDaily(queue, today, now) {
+  const td = cfg.threadsDaily;
+  if (!td || !cfg.threadsUserId || cfg.threads === false) return;
+  const t = toMin(td.time || "19:30");
+  if (now < t || now - t > LATE_LIMIT) return;
+  const done = read("threads-daily.json", []);
+  if (done.some((d) => d.day === today)) return;
+  try {
+    if (fs.readFileSync(TD_LOCAL, "utf8").trim() === today) return;
+  } catch {}
+  const item = queue.find((q) => !done.some((d) => d.id === q.id));
+  if (!item) return console.log("スレッズに出す写真が予約に残っていません");
+  const thr = await toThreads(item);
+  if (!thr) return;
+  fs.writeFileSync(TD_LOCAL, today);
+  syncCommit(`threads daily ${item.id}`, [], (remote) => ({
+    "threads-daily.json": [...remote("threads-daily.json", []).filter((d) => d.id !== item.id), { id: item.id, day: today, permalink: thr.permalink || null, postedAt: new Date().toISOString() }],
+  }));
+  console.log("スレッズの毎日の1枚を出しました: " + item.id);
+}
+
 // ---- スレッズにも（スレッズ用に書き直して）。トークンが無い時は何もしない ----
 async function toThreads(item, text) {
   if (!cfg.threadsUserId || cfg.threads === false) return;
@@ -558,7 +585,17 @@ async function main() {
   }
 
   // 普段の写真の自動投稿は止めている（本人の指示・2026-12-19）。フライヤー・ストーリーなどの告知（上の postSpecial）は続ける。再開するには config.json の feedAuto を消す
-  if (cfg.feedAuto === false && !process.env.FORCE) return console.log("普段の写真の自動投稿は停止中です（config.json の feedAuto）");
+  if (cfg.feedAuto === false && !process.env.FORCE) {
+    try {
+      await threadsDaily(queue, today, now);
+    } catch (e) {
+      console.log("スレッズの毎日の1枚は失敗: " + e.message);
+      try {
+        setStatus("スレッズ（毎日の1枚）: " + e.message.slice(0, 250));
+      } catch {}
+    }
+    return console.log("普段の写真の自動投稿は停止中です（config.json の feedAuto）");
+  }
 
   const times = timesFor(today, read("schedule.json", null));
   const slot = process.env.FORCE
@@ -600,7 +637,7 @@ async function main() {
   let thr = null;
   let thErr = null;
   try {
-    thr = await toThreads(item); // 画像が消える前に
+    if (!read("threads-daily.json", []).some((d) => d.id === item.id)) thr = await toThreads(item); // 画像が消える前に（スレッズの毎日の1枚で出した写真は二重に出さない）
   } catch (e) {
     console.log("スレッズへの投稿は失敗: " + e.message);
     thErr = e.message;
