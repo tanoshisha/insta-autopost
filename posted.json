@@ -1939,5 +1939,22 @@
     "postedAt": "2026-12-27T12:00:10.746Z",
     "day": "2026-12-27",
     "slot": "special"
+  },
+  {
+    "id": "story-2027-01-10-14",
+    "kind": "story",
+    "eventDate": "2027-01-10",
+    "title": "下北沢フォトウォーク（14日前）",
+    "postAt": "2026-12-27T21:30:00+09:00",
+    "caption": "",
+    "skipped": false,
+    "seat": "left1",
+    "threads": null,
+    "mediaId": "17874460068659837",
+    "permalink": "https://www.instagram.com/stories/hayato_naoe/4061383404000513458",
+    "mediaUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/958686339_17959338909314997_6222917372199245355_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiU1RPUlkuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=rZyF_ul8O_cQ7kNvwEUYc0u&_nc_oc=AdoW87_a7MrF2fAVZHb54O7A_vPV-j5a2e8vR1iDX3aqXKJMH2SPAZl6W_gYbZ-vtrE&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AIZKd-4EAAAA&_nc_gid=MBCqtyIGqI6neJ5j-kXsvg&_nc_ct=FQQlABUKLDwVChUCAAAA&oh=00_AQZXABT6lu7VCgo-6ySOxqcELtfmVxOsp-bW0obnH_LtsA&oe=6B36EAD0",
+    "postedAt": "2026-12-27T12:30:34.451Z",
+    "day": "2026-12-27",
+    "slot": "special"
   }
 ]
