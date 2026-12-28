@@ -4720,6 +4720,108 @@
     "skipped": false
   },
   {
+    "id": "reel-2026-12-29",
+    "kind": "reel",
+    "format": "dump",
+    "style": "oto",
+    "title": "リール（夜の商店街）",
+    "postAt": "2026-12-29T19:00:00+09:00",
+    "images": [
+      "specials/reel-2026-12-29/1.jpg",
+      "specials/reel-2026-12-29/2.jpg",
+      "specials/reel-2026-12-29/3.jpg",
+      "specials/reel-2026-12-29/4.jpg",
+      "specials/reel-2026-12-29/5.jpg",
+      "specials/reel-2026-12-29/6.jpg",
+      "specials/reel-2026-12-29/7.jpg",
+      "specials/reel-2026-12-29/8.jpg"
+    ],
+    "thumb": "specials/reel-2026-12-29/thumb.jpg",
+    "layout": null,
+    "rhythm": "slow",
+    "sourceDate": "2026-12-19",
+    "cands": [
+      "specials/reel-2026-12-29/c1.jpg",
+      "specials/reel-2026-12-29/c2.jpg"
+    ],
+    "candIds": [
+      "3683380",
+      "3683346"
+    ],
+    "shots": [
+      "200mm／f4／1/200秒／ISO8000",
+      "70mm／f4／1/100秒／ISO2500",
+      "200mm／f4／1/250秒／ISO12800",
+      "180mm／f4／1/250秒／ISO2000",
+      "200mm／f4／1/250秒／ISO12800",
+      "200mm／f4／1/100秒／ISO12800",
+      "200mm／f4／1/200秒／ISO8000",
+      "200mm／f4／1/200秒／ISO2500"
+    ],
+    "places": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "sources": [
+      "lr:3683378",
+      "lr:3683314",
+      "lr:3683321",
+      "lr:3683352",
+      "lr:3683353",
+      "lr:3683354",
+      "lr:3683333",
+      "lr:3683374"
+    ],
+    "hook": "夜の商店街、どの灯りが好き？",
+    "reelSub": "HAYATO NAOE",
+    "answer": null,
+    "cap": {
+      "title": "商店街 夜さんぽ",
+      "fact": "ほぼ200mmで撮影",
+      "place": "",
+      "tags": [
+        "#夜散歩",
+        "#tokyosnap",
+        "#東京カメラ部"
+      ]
+    },
+    "caption": "商店街 夜さんぽ\nほぼ200mmで撮影\n\n#夜散歩 #tokyosnap #東京カメラ部",
+    "head": "",
+    "portrait": false,
+    "locationName": null,
+    "skipped": false,
+    "manual": true,
+    "songs": [
+      {
+        "t": "i like the way you kiss me",
+        "a": "Artemas",
+        "bpm": 151,
+        "why": "流行っている曲"
+      },
+      {
+        "t": "SUMMER SUSPICION",
+        "a": "杉山清貴&オメガトライブ",
+        "bpm": null,
+        "why": "お気に入り・雰囲気に合う"
+      },
+      {
+        "t": "真夜中のドア〜stay with me",
+        "a": "松原みき",
+        "bpm": null,
+        "why": "お気に入り"
+      }
+    ],
+    "bpm": 151,
+    "rebuild": true,
+    "rebuildAt": "2026-12-28T01:33:57.255Z"
+  },
+  {
     "id": "flyer-2027-01-30",
     "kind": "flyer",
     "eventDate": "2027-01-30",
@@ -4764,6 +4866,146 @@
     "caption": "",
     "skipped": true,
     "skipReason": "満席・募集終了"
+  },
+  {
+    "id": "reel-2026-12-30",
+    "kind": "reel",
+    "format": "dump",
+    "style": "oto",
+    "title": "リール（神宮外苑 落ち葉と夕焼け）",
+    "postAt": "2026-12-30T19:00:00+09:00",
+    "images": [
+      "specials/reel-2026-12-30/1.jpg",
+      "specials/reel-2026-12-30/2.jpg",
+      "specials/reel-2026-12-30/3.jpg",
+      "specials/reel-2026-12-30/4.jpg",
+      "specials/reel-2026-12-30/5.jpg",
+      "specials/reel-2026-12-30/6.jpg",
+      "specials/reel-2026-12-30/7.jpg",
+      "specials/reel-2026-12-30/8.jpg"
+    ],
+    "thumb": "specials/reel-2026-12-30/thumb.jpg",
+    "layout": null,
+    "rhythm": "slow",
+    "sourceDate": "2026-11-28",
+    "cands": [
+      "specials/reel-2026-12-30/c1.jpg",
+      "specials/reel-2026-12-30/c2.jpg",
+      "specials/reel-2026-12-30/c3.jpg",
+      "specials/reel-2026-12-30/c4.jpg",
+      "specials/reel-2026-12-30/c5.jpg",
+      "specials/reel-2026-12-30/c6.jpg",
+      "specials/reel-2026-12-30/c7.jpg",
+      "specials/reel-2026-12-30/c8.jpg",
+      "specials/reel-2026-12-30/c9.jpg",
+      "specials/reel-2026-12-30/c10.jpg",
+      "specials/reel-2026-12-30/c11.jpg",
+      "specials/reel-2026-12-30/c12.jpg"
+    ],
+    "candIds": [
+      "3548091",
+      "3548038",
+      "3547984",
+      "3548133",
+      "3548000",
+      "3548143",
+      "3548088",
+      "3548012",
+      "3548151",
+      "3548075",
+      "3547986",
+      "3548134",
+      "3548108",
+      "3556383",
+      "3547978",
+      "3547993",
+      "3548118",
+      "3548076",
+      "3547975",
+      "3548014",
+      "3548098",
+      "3548093",
+      "3548086",
+      "3548045",
+      "3548082",
+      "3548080",
+      "3548126",
+      "3548090",
+      "3548066"
+    ],
+    "shots": [
+      null,
+      "70mm／f4／1/100秒／ISO200",
+      null,
+      null,
+      "200mm／f4／1/200秒／ISO125",
+      "200mm／f4／1/200秒／ISO400",
+      null,
+      null
+    ],
+    "places": [
+      "神宮外苑",
+      null,
+      "神宮外苑",
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "sources": [
+      "lr:3548067",
+      "lr:3548051",
+      "lr:3547977",
+      "lr:3548059",
+      "lr:3548145",
+      "lr:3548057",
+      "lr:3548154",
+      "lr:3548117"
+    ],
+    "hook": "神宮外苑、何枚目が好き？",
+    "reelSub": "HAYATO NAOE",
+    "answer": null,
+    "cap": {
+      "title": "神宮外苑 夕暮れまで",
+      "fact": "ほぼ200mmで撮影",
+      "place": "神宮外苑",
+      "tags": [
+        "#神宮外苑",
+        "#神宮外苑いちょう並木",
+        "#tokyosnap",
+        "#東京カメラ部"
+      ]
+    },
+    "caption": "神宮外苑 夕暮れまで\nほぼ200mmで撮影\n\n📍神宮外苑\n\n#神宮外苑 #神宮外苑いちょう並木 #tokyosnap #東京カメラ部",
+    "head": "",
+    "portrait": false,
+    "locationName": "神宮外苑",
+    "skipped": false,
+    "manual": true,
+    "songs": [
+      {
+        "t": "Isn't She Lovely",
+        "a": "Stevie Wonder",
+        "bpm": 119,
+        "why": "流行っている曲"
+      },
+      {
+        "t": "Buddy Holly",
+        "a": "Weezer",
+        "bpm": 121,
+        "why": "お気に入り・雰囲気に合う"
+      },
+      {
+        "t": "私の好きなもの",
+        "a": "Lovely Summer Chan",
+        "bpm": null,
+        "why": "お気に入り"
+      }
+    ],
+    "bpm": 119,
+    "rebuild": true,
+    "rebuildAt": "2026-12-28T01:34:01.775Z"
   },
   {
     "id": "flyer-2027-01-31",
