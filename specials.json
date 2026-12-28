@@ -4894,7 +4894,7 @@
       "specials/reel-2026-12-30/5.jpg",
       "specials/reel-2026-12-30/6.jpg",
       "specials/reel-2026-12-30/7.jpg",
-      "specials/reel-2026-12-30/8.jpg"
+      "specials/reel-2026-12-30/c5.jpg"
     ],
     "thumb": "specials/reel-2026-12-30/thumb.jpg",
     "layout": null,
@@ -4905,14 +4905,14 @@
       "specials/reel-2026-12-30/c2.jpg",
       "specials/reel-2026-12-30/c3.jpg",
       "specials/reel-2026-12-30/c4.jpg",
-      "specials/reel-2026-12-30/c5.jpg",
       "specials/reel-2026-12-30/c6.jpg",
       "specials/reel-2026-12-30/c7.jpg",
       "specials/reel-2026-12-30/c8.jpg",
       "specials/reel-2026-12-30/c9.jpg",
       "specials/reel-2026-12-30/c10.jpg",
       "specials/reel-2026-12-30/c11.jpg",
-      "specials/reel-2026-12-30/c12.jpg"
+      "specials/reel-2026-12-30/c12.jpg",
+      "specials/reel-2026-12-30/8.jpg"
     ],
     "candIds": [
       "3548091",
@@ -4973,7 +4973,7 @@
       "lr:3548145",
       "lr:3548057",
       "lr:3548154",
-      "lr:3548117"
+      null
     ],
     "hook": "神宮外苑、何枚目が好き？",
     "reelSub": "HAYATO NAOE",
@@ -5016,8 +5016,21 @@
       }
     ],
     "bpm": 119,
-    "rebuild": true,
-    "rebuildAt": "2026-12-28T01:34:01.775Z"
+    "rebuild": false,
+    "rebuildAt": "2026-12-28T01:34:01.775Z",
+    "kitAt": "2026-12-28T01:39:10.638Z",
+    "kitDir": "1230_神宮外苑 落ち葉と夕焼け",
+    "lrIds": [
+      3548067,
+      3548051,
+      3547977,
+      3548059,
+      3548145,
+      3548057,
+      3548154,
+      3548117
+    ],
+    "cutSwaps": 1
   },
   {
     "id": "flyer-2027-01-31",
