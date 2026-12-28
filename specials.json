@@ -5031,5 +5031,31 @@
       "いつもの写真"
     ],
     "skipped": false
+  },
+  {
+    "id": "story-2027-01-09-7",
+    "kind": "story",
+    "eventDate": "2027-01-09",
+    "title": "渋谷フォトウォーク（7日前）",
+    "postAt": "2027-01-02T20:00:00+09:00",
+    "images": [
+      "specials/story-2027-01-09-7/story.jpg"
+    ],
+    "thumb": "specials/story-2027-01-09-7/thumb.jpg",
+    "caption": "",
+    "skipped": false
+  },
+  {
+    "id": "story-2027-01-16-14",
+    "kind": "story",
+    "eventDate": "2027-01-16",
+    "title": "東京駅・丸の内フォトウォーク（14日前）",
+    "postAt": "2027-01-02T21:30:00+09:00",
+    "images": [
+      "specials/story-2027-01-16-14/story.jpg"
+    ],
+    "thumb": "specials/story-2027-01-16-14/thumb.jpg",
+    "caption": "",
+    "skipped": false
   }
 ]
