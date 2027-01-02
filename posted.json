@@ -2057,5 +2057,22 @@
     "postedAt": "2027-01-02T11:00:43.951Z",
     "day": "2027-01-02",
     "slot": "special"
+  },
+  {
+    "id": "story-2027-01-16-14",
+    "kind": "story",
+    "eventDate": "2027-01-16",
+    "title": "東京駅・丸の内フォトウォーク（14日前）",
+    "postAt": "2027-01-02T21:30:00+09:00",
+    "caption": "",
+    "skipped": false,
+    "seat": "left5",
+    "threads": null,
+    "mediaId": "18236456521336175",
+    "permalink": "https://www.instagram.com/stories/hayato_naoe/4065732362222136891",
+    "mediaUrl": "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/983003374_17960806608314997_1337550507626976120_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiU1RPUlkuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=ej6h15g5lS4Q7kNvwE7k0dC&_nc_oc=AdoqEcLNlafaoTCQ7kYDeiWTvr7AbpcLG3Idf7sN0YGFT6XLOYTT0UNfgcyrHQyVQ68&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&edm=AIZKd-4EAAAA&_nc_gid=ZlOGm5PJPj6_BBTHSHXgNQ&_nc_ct=FQQlABUKLDwVChUCAAAA&oh=00_AQZNxtdfKrEI3qSXJa-JJ5Itn7HEr-TMjwFrWuC7eq5OYA&oe=6B3EBD7A",
+    "postedAt": "2027-01-02T12:31:06.987Z",
+    "day": "2027-01-02",
+    "slot": "special"
   }
 ]
